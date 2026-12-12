@@ -11,10 +11,11 @@ jobs:
       - run: git clone https://github.com/thedonnyb/reverse_proxy.git
       - run: sudo apt upgrade
       - run: sudo apt install -y caddy
-      - run: |
-        cat <<EOF > Caddyfile 
-      uptimekuma.thedonnyb.fyi{
-        reverse_proxy 127.0.0.1:3001
+      - run:|
+           cat <<EOF > Caddyfile 
+           uptimekuma.thedonnyb.fyi{
+               reverse_proxy 127.0.0.1:3001
+           }
         EOF
 
       - run: sudo systemctl daemon-reload
