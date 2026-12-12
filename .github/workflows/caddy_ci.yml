@@ -6,8 +6,9 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - name: Download caddy and add reverse proxy
+      - name: Update pkg manager
         run: sudo apt update
+      - name: Download Caddy
         run: sudo apt install -y caddy
       - name: write caddy file
         run: sudo tee /etc/caddy/Caddyfile << EOF > Caddyfile
@@ -15,6 +16,7 @@ jobs:
             reverse_proxy 127.0.0.1:3001
           }
           EOF
-      - run: sudo systemctl daemon-reload
-      - run: sudo systemctl restart caddy
-      - run: sudo systemctl is-active caddy
+      - name: Restart Caddy
+        run: sudo systemctl restart caddy
+      - name: Check if Caddy is active
+        run: sudo systemctl is-active caddy
