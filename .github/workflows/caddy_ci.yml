@@ -1,0 +1,27 @@
+# CI workflow that tests caddy file 
+
+name: New-Caddy-DNS
+run-on: Add new DNS to Caddyfile
+on: [push]
+jobs:
+  Download Caddy
+runs-on: ubuntu-latest
+steps:
+  - run: sudo apt -y upgrade
+  - run: sudo apt install -y caddy
+  Write into caddyfile
+    runs-on: ubuntu-latest
+    steps:
+      -run: cat <<EOF > /etc/caddy/Caddyfile 
+      uptimekuma.thedonnyb.fyi{
+        reverse_proxy 127.0.0.1:3001
+        tls {
+             dns cloudflare {env.CLOUDFLARE_TOKEN}
+         }
+  Start Caddy
+runs-om: ubuntu-latest
+steps:
+  - run: sudo systemctl daemon-reload
+  - run: sudo systemctl start caddy
+    -run: if [ sudo systemctl status caddy == 'active']
+      echo "Caddy is active and running"
