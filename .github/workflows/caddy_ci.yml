@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download caddy and add reverse proxy
-           run: sudo apt update
-           run: sudo apt install -y caddy
+        run: sudo apt update
+        run: sudo apt install -y caddy
       - name: write caddy file
         run: sudo tee /etc/caddy/Caddyfile << EOF > Caddyfile
           uptimekuma.thedonnyb.fyi {
