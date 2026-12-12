@@ -5,7 +5,6 @@ run-on: Add new DNS to Caddyfile
 on: [push]
 jobs:
   ci:
-  Download Caddy and create Caddyfile
     runs-on: ubuntu-latest
     steps:
       - name: Download caddy and add reverse proxy
