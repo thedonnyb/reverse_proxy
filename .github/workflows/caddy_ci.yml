@@ -17,6 +17,6 @@ jobs:
           }
           EOF
       - name: Restart Caddy
-        run: sudo systemctl restart caddy
+        run: systemctl restart caddy
       - name: Check if Caddy is active
         run: sudo systemctl is-active caddy
