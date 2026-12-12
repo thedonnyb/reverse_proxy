@@ -20,6 +20,6 @@ jobs:
       - name: Validate 
         run: sudo caddy validate --config /etc/caddy/Caddyfile
       - name: Restart Caddy
-        run: systemctl restart caddy
+        run: sudo systemctl restart caddy
       - name: Check if Caddy is active
         run: sudo systemctl is-active caddy
