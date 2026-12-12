@@ -4,24 +4,19 @@ name: New-Caddy-DNS
 run-on: Add new DNS to Caddyfile
 on: [push]
 jobs:
-  Download Caddy
-runs-on: ubuntu-latest
-steps:
-  - run: sudo apt -y upgrade
-  - run: sudo apt install -y caddy
-  Write into caddyfile
+  Download Caddy and create Caddyfile
     runs-on: ubuntu-latest
     steps:
-      -run: cat <<EOF > /etc/caddy/Caddyfile 
+      - name: Download caddy and add reverse proxy
+      - run: git clone https://github.com/thedonnyb/reverse_proxy.git
+      - run: sudo apt upgrade
+      - run: sudo apt install -y caddy
+      - run: | cat <<EOF > Caddyfile 
       uptimekuma.thedonnyb.fyi{
         reverse_proxy 127.0.0.1:3001
-        tls {
-             dns cloudflare {env.CLOUDFLARE_TOKEN}
-         }
-  Start Caddy
-runs-om: ubuntu-latest
-steps:
-  - run: sudo systemctl daemon-reload
-  - run: sudo systemctl start caddy
-    -run: if [ sudo systemctl status caddy == 'active']
-      echo "Caddy is active and running"
+        EOF
+
+      - run: sudo systemctl daemon-reload
+      - run: sudo systemctl start caddy
+      - run: if [ sudo systemctl status caddy == 'active']
+               then  echo "Caddy is active and running"
