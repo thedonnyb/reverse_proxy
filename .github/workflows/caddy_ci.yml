@@ -13,9 +13,12 @@ jobs:
       - name: write caddy file
         run: sudo tee /etc/caddy/Caddyfile << EOF > Caddyfile
           uptimekuma.thedonnyb.fyi {
-            reverse_proxy 127.0.0.1:3001
-          }
+            reverse_proxy 127.0.0.1:3001}
           EOF
+      - name: Format Caddyfile
+        run: caddy fmt -w /etc/caddy/Caddyfile
+      - name: Validate 
+        run: caddy validate --c /etc/caddy/Caddyfile
       - name: Restart Caddy
         run: systemctl restart caddy
       - name: Check if Caddy is active
